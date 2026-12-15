@@ -93,7 +93,11 @@ const REDIRECT = {
   '/azuton-sms': VOZ_IA,
   '/chatbot-whatsapp': VOZ_IA,
   '/landing-page-azutomatize': VOZ_IA,
+<<<<<<< HEAD
   '/politica-de-privacidade': '/politica-privacidade',
+=======
+  '/politica-de-privacidade': VOZ_IA,
+>>>>>>> 618b2bafd81f18856f90ab86a93a85ab4bb1c05f
   '/como-o-voip-se-tornou-tao-importante': VOZ_IA,
   '/azu-automatize-a-importancia-da-automatizacao-dentro-das-empresas': VOZ_IA,
   '/iot-em-lpwa': VOZ_IA,

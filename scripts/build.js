@@ -99,6 +99,22 @@ const META = {
     es: ['Descargas AzuPhone — aplicación e instrucciones de configuración | Azuton',
          'Descargue la aplicación de AzuPhone y siga el paso a paso de configuración del PBX en la nube. Soporte técnico en Brasil, de lunes a viernes.'],
   },
+  'revenda-pabx-nuvem': {
+    pt: ['Revenda PABX em Nuvem — receita recorrente sem infraestrutura | Azuton',
+         'Programa de revenda e parcerias do AzuPhone: receita que se repete todo mês, ativação em 24 horas pela Azuton e suporte opcional. Sem estoque, sem equipe, sem servidor.'],
+    en: ['Resell Cloud PBX — recurring revenue with no infrastructure | Azuton',
+         'AzuPhone reseller and partner program: revenue that repeats every month, 24-hour activation by Azuton and optional support. No inventory, no staff, no servers.'],
+    es: ['Revenda PBX en la Nube — ingresos recurrentes sin infraestructura | Azuton',
+         'Programa de reventa y alianzas de AzuPhone: ingresos que se repiten cada mes, activación en 24 horas por Azuton y soporte opcional. Sin inventario, sin equipo, sin servidores.'],
+  },
+  blog: {
+    pt: ['Blog Azuton — tendências em comunicação unificada',
+         'Artigos, estudos e estratégias sobre PABX em nuvem, voz com IA, IoT e transformação digital para empresas brasileiras.'],
+    en: ['Azuton Blog — trends in unified communications',
+         'Articles, studies and strategies on cloud PBX, AI voice, IoT and digital transformation for business.'],
+    es: ['Blog Azuton — tendencias en comunicaciones unificadas',
+         'Artículos, estudios y estrategias sobre PBX en la nube, voz con IA, IoT y transformación digital para empresas.'],
+  },
   contato: {
     pt: ['Contato Azuton — fale com um especialista',
          'Telefone, WhatsApp, e-mail e formulário. Orçamento do AzuPhone, portabilidade, agente de voz com IA, integrações e suporte.'],
@@ -129,6 +145,7 @@ const MIGRATED = {
   '/portabilidade/': '/portabilidade',
   '/contato/': '/contato',
   '/sobre/': '/sobre',
+  '/blog/': '/blog',
 }
 
 function rewriteLegacy (html, prefix) {
@@ -140,13 +157,21 @@ function rewriteLegacy (html, prefix) {
   })
 }
 
+/* bandeiras do seletor de idioma — 24x16, desenhadas em SVG para nao depender de imagem */
+const FLAG = {
+  pt: '<svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#009C3B"/><path d="M12 2.2 21.6 8 12 13.8 2.4 8z" fill="#FFDF00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/><path d="M8.9 7.3c2-.8 4.3-.5 6.2.6" fill="none" stroke="#fff" stroke-width=".55"/></svg>',
+  en: '<svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><path fill="#B22234" d="M0 0h24v1.23H0zM0 2.46h24v1.23H0zM0 4.92h24v1.23H0zM0 7.38h24v1.23H0zM0 9.85h24v1.23H0zM0 12.31h24v1.23H0zM0 14.77h24V16H0z"/><rect width="9.6" height="8.6" fill="#3C3B6E"/><g fill="#fff"><circle cx="1.6" cy="1.5" r=".42"/><circle cx="3.6" cy="1.5" r=".42"/><circle cx="5.6" cy="1.5" r=".42"/><circle cx="7.6" cy="1.5" r=".42"/><circle cx="2.6" cy="3" r=".42"/><circle cx="4.6" cy="3" r=".42"/><circle cx="6.6" cy="3" r=".42"/><circle cx="1.6" cy="4.5" r=".42"/><circle cx="3.6" cy="4.5" r=".42"/><circle cx="5.6" cy="4.5" r=".42"/><circle cx="7.6" cy="4.5" r=".42"/><circle cx="2.6" cy="6" r=".42"/><circle cx="4.6" cy="6" r=".42"/><circle cx="6.6" cy="6" r=".42"/><circle cx="1.6" cy="7.5" r=".42"/><circle cx="3.6" cy="7.5" r=".42"/><circle cx="5.6" cy="7.5" r=".42"/><circle cx="7.6" cy="7.5" r=".42"/></g></svg>',
+  es: '<svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#AA151B"/><rect y="4" width="24" height="8" fill="#F1BF00"/></svg>',
+}
+const LANG_NAME = { pt: 'Português', en: 'English', es: 'Español' }
+
 function langSwitch (page, current) {
   const items = LOCALES.map((lg) => {
     const href = page.slug ? `${PREFIX[lg]}/${page.slug}` : `${PREFIX[lg]}/`
     const cur = lg === current ? ' aria-current="true"' : ''
-    return `<a class="lang__o" href="${href}" hreflang="${HTMLLANG[lg]}" lang="${HTMLLANG[lg]}"${cur}>${lg.toUpperCase()}</a>`
+    return `<a class="lang__o" href="${href}" hreflang="${HTMLLANG[lg]}" lang="${HTMLLANG[lg]}" title="${LANG_NAME[lg]}" aria-label="${LANG_NAME[lg]}"${cur}>${FLAG[lg]}</a>`
   }).join('')
-  return `<div class="lang__set" role="group" aria-label="${SWITCH_LABEL[current]}">${items}</div>`
+  return `<div class="lang__set lang__set--flags" role="group" aria-label="${SWITCH_LABEL[current]}">${items}</div>`
 }
 
 function translate (html, dict) {
@@ -198,7 +223,8 @@ ${alternates}
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="/css/core.css">
-  <link rel="stylesheet" href="/css/${page.file}.css">
+${existsSync(join(SRC, 'styles', `${page.file}.css`)) ? `  <link rel="stylesheet" href="/css/${page.file}.css">\n` : ''}  <link rel="stylesheet" href="/css/forms.css">
+  <link rel="stylesheet" href="/css/lang.css">
 </head>
 <body>
 ${body}
