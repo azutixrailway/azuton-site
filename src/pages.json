@@ -45,8 +45,28 @@
     "title": "Integrações com Agentes IA"
   },
   {
+    "slug": "revenda-pabx-nuvem",
+    "file": "revenda-pabx-nuvem",
+    "title": "Revenda PABX em Nuvem"
+  },
+  {
+    "slug": "blog",
+    "file": "blog",
+    "title": "Blog Azuton"
+  },
+  {
     "slug": "contato",
     "file": "contato",
     "title": "Contato Azuton"
+  },
+  {
+    "slug": "politica-privacidade",
+    "file": "politica-privacidade",
+    "title": "Política de Privacidade"
+  },
+  {
+    "slug": "termos",
+    "file": "termos",
+    "title": "Termos de Serviço"
   }
 ]
