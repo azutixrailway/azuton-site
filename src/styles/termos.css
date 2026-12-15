@@ -1,0 +1,177 @@
+/* Estilos específicos para Política de Privacidade e Termos de Serviço */
+
+/* Ajusta os tamanhos de fonte para leitura melhor */
+:root {
+  --t-h2-legal: clamp(1.375rem, 2.5vw, 1.875rem);
+  --t-h3-legal: clamp(1rem, 1.3vw, 1.25rem);
+  --t-body-legal: 1rem;
+  --t-lead-legal: 1.0625rem;
+}
+
+.terms-hero {
+  background: var(--field);
+  color: var(--field-ink);
+  padding: calc(var(--pad) * 2) var(--pad);
+  border-bottom: 1px solid var(--field-rule);
+}
+
+.terms-hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 20px;
+  color: var(--teal);
+}
+
+.terms-hero__deck {
+  font-size: var(--t-lead-legal);
+  line-height: 1.6;
+  margin: 0 0 16px 0;
+  max-width: 60ch;
+  font-weight: 400;
+}
+
+.terms-hero__date {
+  font-size: 0.95rem;
+  opacity: 0.8;
+  margin: 0;
+}
+
+.terms-content {
+  padding: calc(var(--pad) * 2) var(--pad);
+}
+
+.terms-content__in {
+  max-width: 900px;
+}
+
+.terms-section {
+  margin-bottom: calc(var(--pad) * 2);
+  padding-bottom: calc(var(--pad) * 2);
+  border-bottom: 1px solid var(--rule);
+}
+
+.terms-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.terms-section h2 {
+  font-size: var(--t-h2-legal);
+  font-weight: 600;
+  margin-bottom: 20px;
+  margin-top: 0;
+  color: var(--teal-text);
+  line-height: 1.3;
+}
+
+.terms-section h3 {
+  font-size: var(--t-h3-legal);
+  font-weight: 600;
+  margin-bottom: 12px;
+  margin-top: 24px;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.terms-section h3:first-child {
+  margin-top: 0;
+}
+
+.terms-section p {
+  font-size: var(--t-body-legal);
+  line-height: 1.65;
+  margin: 0 0 16px 0;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.terms-section p strong,
+.terms-section p b {
+  font-weight: 600;
+  color: var(--teal-text);
+}
+
+.terms-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 20px 0;
+}
+
+.terms-list li {
+  font-size: var(--t-body-legal);
+  line-height: 1.65;
+  margin-bottom: 12px;
+  padding-left: 24px;
+  position: relative;
+  color: var(--ink);
+}
+
+.terms-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--teal-text);
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
+/* Tabelas (se houver) */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: var(--t-body-legal);
+}
+
+table th,
+table td {
+  padding: 12px 16px;
+  text-align: left;
+  border: 1px solid var(--rule);
+}
+
+table th {
+  background: var(--paper-2);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+table td {
+  color: var(--ink);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .terms-content {
+    padding: calc(var(--pad) * 1.5) var(--pad);
+  }
+
+  .terms-section {
+    margin-bottom: calc(var(--pad) * 1.5);
+    padding-bottom: calc(var(--pad) * 1.5);
+  }
+
+  .terms-section h2 {
+    margin-bottom: 16px;
+  }
+
+  .terms-section p {
+    font-size: 0.95rem;
+  }
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+  .terms-section h2 {
+    color: var(--teal-light);
+  }
+
+  .terms-section p strong,
+  .terms-section p b {
+    color: var(--teal-light);
+  }
+
+  .terms-list li::before {
+    color: var(--teal-light);
+  }
+}
